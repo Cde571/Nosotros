@@ -2,7 +2,22 @@
 
 Un espacio privado para dos: agenda, compras, viajes, estados de ánimo, notas, ideas, películas y un widget para Windows. Interfaz oscura basada en la imagen de referencia y el HTML facilitado, con tipografía editorial, corcho y tonos terracota y oliva. Ambas ventanas de escritorio usan controles propios, sin barra blanca de Windows.
 
-La [descarga de Nosotros para Windows x64](https://github.com/Cde571/Nosotros/releases/latest/download/Nosotros-Windows-x64.zip) incluye la conexión a Supabase. Extrae el ZIP completo y abre `Nosotros.exe`. Desde **Ajustes**, crea un espacio y comparte el código para que tu pareja se vincule. Si ya usabas Nosotros, cierra la copia anterior desde la bandeja del sistema y abre la nueva con la misma cuenta de Windows para conservar tu perfil.
+La [descarga de Nosotros para Windows x64](https://github.com/Cde571/Nosotros/releases/latest/download/Nosotros-Windows-x64.zip) incluye la conexión a Supabase. Extrae el ZIP completo y abre `Nosotros.exe`. Si ya usabas Nosotros, cierra la copia anterior desde la bandeja del sistema y abre la nueva con la misma cuenta de Windows para conservar tu perfil.
+
+![Tablero de Nosotros en la vista de ejemplo, con agenda, estados de ánimo, lista de compras, planes y buzón de notas](docs/nosotros-interfaz.png)
+
+## Conectar la pareja
+
+1. Abran Nosotros en sus equipos. Si están viendo el tablero de la captura, pulsen **Volver a mi espacio** para salir de la vista de ejemplo.
+2. Cada persona entra en **Ajustes** y escribe su nombre. También puede elegir una foto y guardar su perfil.
+3. Solo una persona pulsa **Crear nuestro espacio y obtener código**. Luego pulsa **Copiar** y le pasa el código en privado a su pareja.
+4. La otra persona pega el código en **Código de pareja** y pulsa **Vincularme**. En **Ajustes** aparecerá **Espacio privado · 2/2 integrantes** cuando estén juntos en el mismo espacio.
+
+El código es de un solo uso y vence en 30 minutos. Si caduca, quien creó el espacio puede pulsar **Generar otro código**. Pueden vincularse usando solo el código.
+
+Las fotos se recortan a JPEG de 160 × 160. Cada persona elige su propia foto desde su equipo. Los datos locales se copian al espacio al vincularse. Los cambios pendientes se conservan y se reintentan al reconectar. Realtime actualiza el tablero; la consulta periódica de respaldo ocurre cada 15 segundos mientras la ventana está visible. Las ediciones simultáneas se señalan para revisión, en lugar de sobrescribirse silenciosamente.
+
+El acceso rápido usa una identidad anónima autenticada de Supabase guardada en este dispositivo. **Recuperar o proteger mi acceso** permite asociar un correo y contraseña a esa misma identidad, o iniciar sesión desde otro dispositivo. Si se elimina el perfil del dispositivo antes de asociar un correo, ese acceso no se podrá recuperar desde la app.
 
 ## Ver el diseño en local
 
@@ -14,18 +29,6 @@ npm run dev
 Abre [http://127.0.0.1:4173](http://127.0.0.1:4173). Usa **Ver ejemplo**, o abre [la vista ilustrativa](http://127.0.0.1:4173/?demo=1), para ver las tarjetas con contenido. Los datos del ejemplo no se guardan ni se envían a Supabase. **Mi espacio** vuelve a tus datos. El servidor solo escucha en este equipo y sirve la interfaz y sus assets, no el código de administración o los archivos SQL.
 
 En **Buzón de notas**, **Añadir nota** abre el editor. También puedes partir de una nota de ejemplo y cambiar el título y el mensaje. Cada nota se edita desde el tablero o desde **Buzón** en la barra lateral, donde aparecen todas.
-
-## Conectar la pareja
-
-Una vez preconfigurado el servicio:
-
-1. Cada persona elige su nombre, foto y estado en Ajustes. El perfil se guarda al cambiarlo.
-2. La primera persona pulsa **Crear nuestro espacio y obtener código** y comparte el código.
-3. La segunda introduce ese código y pulsa **Vincularme**. No necesita crear una contraseña. El código vence en 30 minutos y solo admite a una persona más.
-
-Las fotos se recortan a JPEG de 160 × 160. Cada persona elige su propia foto desde su equipo. Los datos locales se copian al espacio al vincularse. Los cambios pendientes se conservan y se reintentan al reconectar. Realtime actualiza el tablero; la consulta periódica de respaldo ocurre cada 15 segundos mientras la ventana está visible. Las ediciones simultáneas se señalan para revisión, en lugar de sobrescribirse silenciosamente.
-
-El acceso rápido usa una identidad anónima autenticada de Supabase guardada en este dispositivo. **Recuperar o proteger mi acceso** permite asociar un correo y contraseña a esa misma identidad, o iniciar sesión desde otro dispositivo. Si se elimina el perfil del dispositivo antes de asociar un correo, ese acceso no se podrá recuperar desde la app.
 
 ## De una idea a un recuerdo
 
