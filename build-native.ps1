@@ -6,7 +6,8 @@ if($AppOutput -and -not $AppOnly){throw 'AppOutput requires AppOnly'}
 $payload=if($AppOutput){$ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($AppOutput)}else{Join-Path $PSScriptRoot 'native-payload'}
 $ui=Join-Path $payload 'ui'
 New-Item -ItemType Directory -Force $ui, '.\dist-native' | Out-Null
-Copy-Item .\style.css,.\app.js,.\together.js,.\catalog.js,.\youtube-player.js,.\journey.js,.\cloud-config.js,.\icons.svg $ui -Force
+Copy-Item .\style.css,.\app.js,.\together.js,.\catalog.js,.\youtube-player.js,.\journey.js,.\cloud-config.js,.\icons.svg,.\manifest.webmanifest $ui -Force
+Copy-Item .\pwa $ui -Recurse -Force
 Copy-Item .\assets $ui -Recurse -Force
 $pdf=Join-Path $ui 'pdfjs'
 New-Item -ItemType Directory -Force (Join-Path $pdf 'build') | Out-Null

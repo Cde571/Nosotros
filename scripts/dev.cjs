@@ -2,19 +2,9 @@ const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 const esbuild = require("esbuild");
+const { files } = require("./web-files.cjs");
 const root = path.resolve(__dirname, "..");
-const allowed = new Set([
-  "index.html",
-  "style.css",
-  "app.js",
-  "cloud-config.js",
-  "bridge.js",
-  "icons.svg",
-  "together.js",
-  "catalog.js",
-  "youtube-player.js",
-  "journey.js",
-]);
+const allowed = new Set([...files, "bridge.js"]);
 const mime = {
   ".html": "text/html",
   ".css": "text/css",
@@ -23,6 +13,8 @@ const mime = {
   ".webp": "image/webp",
   ".png": "image/png",
   ".woff2": "font/woff2",
+  ".ttf": "font/ttf",
+  ".webmanifest": "application/manifest+json",
   ".mjs": "text/javascript",
   ".wasm": "application/wasm",
 };

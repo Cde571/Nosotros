@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#181818" />
     <meta
       name="description"
@@ -14,6 +14,8 @@
     />
     <title>NOSOTROS. · Nuestro pequeño mundo</title>
     <link rel="icon" href="assets/icon.png" type="image/png" sizes="256x256" />
+    <link rel="apple-touch-icon" href="pwa/icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -62,6 +64,9 @@
               Guardado en este equipo
             </button>
             <div id="topFaces" class="faces"></div>
+            <button id="mobileSettings" class="mobile-only" type="button" aria-label="Ajustes">
+              <svg class="small-icon" aria-hidden="true"><use href="icons.svg#settings" /></svg>
+            </button>
           </div>
         </header>
         <div id="demoBanner" class="demo-banner" hidden>
@@ -386,6 +391,14 @@
         </section>
       </main>
     </div>
+    <dialog id="mobileMenu" aria-labelledby="mobileMenuTitle">
+      <div class="heading">
+        <h2 id="mobileMenuTitle">Más secciones</h2>
+        <button class="iconbtn" type="button" data-close="mobileMenu" aria-label="Cerrar menú">×</button>
+      </div>
+      <nav id="mobileSections" aria-label="Más secciones"></nav>
+      <button id="mobileDemoToggle" class="text-button" type="button">Ver ejemplo</button>
+    </dialog>
     <dialog id="editor">
       <form id="itemForm">
         <div class="heading">

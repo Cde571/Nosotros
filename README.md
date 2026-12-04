@@ -4,6 +4,12 @@ Un espacio privado para dos: agenda, compras, viajes, estados de ánimo, notas, 
 
 La [descarga de Nosotros para Windows x64](https://github.com/Cde571/Nosotros/releases/latest/download/Nosotros-Windows-x64.zip) incluye la conexión a Supabase. Extrae el ZIP completo y abre `Nosotros.exe`. Si ya usabas Nosotros, cierra la copia anterior desde la bandeja del sistema y abre la nueva con la misma cuenta de Windows para conservar tu perfil.
 
+## Usar Nosotros en el celular
+
+Abre [Nosotros para celular](https://cde571.github.io/Nosotros/) en el navegador. En Android puedes instalarla desde el menú de Chrome. En el iPhone, ábrela en Safari, toca **Compartir** y elige **Agregar a Inicio**.
+
+Si ya tienes pareja vinculada, asocia tu correo y contraseña en **Ajustes → Recuperar o proteger mi acceso** desde el equipo donde ya tienes sesión. Luego usa **Iniciar sesión** con ese mismo acceso en el celular. Cada persona recupera su propio perfil. Si van a vincularse por primera vez, pueden hacerlo por código desde el celular.
+
 ![Tablero de Nosotros en la vista de ejemplo, con agenda, estados de ánimo, lista de compras, planes y buzón de notas](docs/nosotros-interfaz.png)
 
 ## Conectar la pareja

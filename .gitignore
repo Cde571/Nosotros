@@ -1,6 +1,7 @@
 node_modules/
 dist/
 dist-native/
+dist-web/
 native-payload/
 webview2/
 webview2.nupkg

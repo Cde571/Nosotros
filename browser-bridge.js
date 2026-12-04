@@ -1,6 +1,17 @@
 import { createClient } from "@supabase/supabase-js";
 import { createCloud } from "./cloud-client.cjs";
 import { version } from "./package.json";
+const isWebApp = !window.desktop && !window.chrome?.webview;
+if (isWebApp) {
+  document.documentElement.classList.add("web-app");
+  if (window.isSecureContext && "serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./service-worker.js").catch((error) => {
+        console.warn("Nosotros no pudo preparar el acceso sin conexión.", error.name);
+      });
+    });
+  }
+}
 if (!window.desktop) {
   const callbacks = {};
   const emit = (name, value) =>

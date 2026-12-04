@@ -1801,3 +1801,99 @@ summary {
     padding: 6px 2px;
   }
 }
+
+.mobile-only,
+.web-app .window-controls,
+.web-app #widget {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .web-app .shell {
+    display: block;
+  }
+  .web-app .sidebar {
+    position: fixed;
+    z-index: 5;
+    inset: auto 0 0;
+    padding: 4px max(8px, env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+    border-right: 0;
+    border-top: 1px solid var(--line);
+  }
+  .web-app #nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .web-app #nav .nav-button {
+    min-height: 48px;
+    min-width: 0;
+  }
+  .web-app #nav .desktop-section,
+  .web-app .sidebar-bottom,
+  .web-app #demoToggle {
+    display: none;
+  }
+  .web-app #nav .mobile-only,
+  .web-app #mobileSettings {
+    display: flex;
+  }
+  .web-app main {
+    padding: env(safe-area-inset-top) max(12px, env(safe-area-inset-right)) calc(72px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+  .web-app .brand {
+    display: inline-flex;
+  }
+  .web-app .headright {
+    width: auto;
+    min-width: 0;
+    justify-content: flex-end;
+  }
+  .web-app #status {
+    min-width: 0;
+    min-height: 44px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .web-app #mobileSettings {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+  .web-app #mobileSections {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 12px 0;
+  }
+  .web-app #mobileSections .nav-button {
+    min-height: 48px;
+    flex-direction: row;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .web-app #mobileMenu {
+    width: min(420px, 92vw);
+  }
+  .web-app #mobileDemoToggle {
+    min-height: 44px;
+  }
+  .web-app .row-tools {
+    opacity: 1;
+  }
+  .web-app .row-tools button {
+    min-width: 34px;
+    min-height: 34px;
+  }
+  .web-app input:not([type="checkbox"]),
+  .web-app textarea,
+  .web-app select {
+    font-size: 16px;
+  }
+  .web-app #toast {
+    bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+}

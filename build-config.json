@@ -19,6 +19,8 @@
     "cloud-config.js",
     "bridge.js",
     "icons.svg",
+    "manifest.webmanifest",
+    "pwa/**/*",
     "assets/**/*",
     {
       "from": "node_modules/pdfjs-dist",

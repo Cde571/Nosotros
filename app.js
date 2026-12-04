@@ -43,6 +43,8 @@ const cats = {
   memoria: ["Recuerdos", "heart"],
   meta: ["Metas", "goal"],
 };
+const mobileTabs = new Set(["home", "plan", "nota", "recuerdo"]);
+let navigationSection;
 const covers = ["orbita", "bosque", "verano", "viaje"];
 const catalog = window.NosotrosCatalog;
 const catalogKinds = new Set(["recuerdo", "viaje"]);
@@ -154,10 +156,45 @@ function makeDemo() {
     updated_at: new Date().toISOString(),
   }));
 }
+function sectionButton(key, label, symbol, inMenu = false) {
+  const b = button("", () => {
+    if (inMenu) $("mobileMenu").close();
+    active = key;
+    render();
+    if (document.documentElement.classList.contains("web-app") && matchMedia("(max-width: 720px)").matches)
+      window.scrollTo(0, 0);
+  }, "nav-button" + (key === active ? " active" : ""));
+  b.append(icon(symbol), node("span", label));
+  b.title = label;
+  if (key === active) b.setAttribute("aria-current", "page");
+  return b;
+}
+function renderNavigation() {
+  if (navigationSection === active) return;
+  navigationSection = active;
+  const main = [];
+  const extra = [];
+  for (const [key, [label, symbol]] of Object.entries(cats)) {
+    const control = sectionButton(key, label, symbol);
+    if (!mobileTabs.has(key)) {
+      control.classList.add("desktop-section");
+      extra.push(sectionButton(key, label, symbol, true));
+    }
+    main.push(control);
+  }
+  const more = button("", () => $("mobileMenu").showModal(),
+    "nav-button mobile-only" + (mobileTabs.has(active) ? "" : " active"));
+  more.append(icon("more"), node("span", "Más"));
+  more.setAttribute("aria-haspopup", "dialog");
+  more.setAttribute("aria-controls", "mobileMenu");
+  $("nav").replaceChildren(...main, more);
+  $("mobileSections").replaceChildren(...extra);
+}
 function render() {
   document.body.classList.toggle("demo-mode", demo);
   $("demoBanner").hidden = !demo;
   $("demoToggle").textContent = demo ? "Mi espacio" : "Ver ejemplo";
+  $("mobileDemoToggle").textContent = demo ? "Volver a mi espacio" : "Ver ejemplo";
   renderPeople();
   $("today").textContent = datefmt.format(new Date());
   $("greeting").textContent = demo
@@ -165,22 +202,7 @@ function render() {
     : cfg.name
       ? "Hola, " + cfg.name + ". Este es su espacio."
       : "Nuestro pequeño mundo.";
-  $("nav").replaceChildren(
-    ...Object.entries(cats).map(([key, [label, symbol]]) => {
-      const b = button(
-        "",
-        () => {
-          active = key;
-          render();
-        },
-        "nav-button" + (key === active ? " active" : ""),
-      );
-      b.append(icon(symbol), node("span", label));
-      b.title = label;
-      if (key === active) b.setAttribute("aria-current", "page");
-      return b;
-    }),
-  );
+  renderNavigation();
   $("home").hidden = active !== "home";
   $("module").hidden = active === "home";
   $("together").hidden = active !== "recuerdo";
@@ -1305,6 +1327,7 @@ $("roulette").onclick = () => {
   edit("plan", null, { title: x.title, detail: x.detail });
 };
 $("settings").onclick = settings;
+$("mobileSettings").onclick = settings;
 $("status").onclick = settings;
 $("anniversaryBtn").onclick = settings;
 const appVersion = desktop.getVersion();
@@ -1445,7 +1468,7 @@ $("copyCode").onclick = async () => {
     await navigator.clipboard.writeText($("inviteCode").textContent);
     msg("Código copiado.");
   } catch {
-    msg("Selecciona el código y cópialo con Ctrl+C.");
+    msg("Selecciona el código y cópialo.");
   }
 };
 for (const op of ["signup", "login"])
@@ -1496,6 +1519,10 @@ function toggleDemo() {
   if (!demo) sync();
 }
 $("demoToggle").onclick = toggleDemo;
+$("mobileDemoToggle").onclick = () => {
+  $("mobileMenu").close();
+  toggleDemo();
+};
 $("exitDemo").onclick = toggleDemo;
 for (const [id, op] of [
   ["winClose", "close"],
