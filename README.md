@@ -1,8 +1,8 @@
-# NOSOTROS. 0.3
+# NOSOTROS. 0.4
 
 Un espacio privado para dos: agenda, compras, viajes, estados de ánimo, notas, ideas, películas y un widget para Windows. Interfaz oscura basada en la imagen de referencia y el HTML facilitado, con tipografía editorial, corcho y tonos terracota y oliva. Ambas ventanas de escritorio usan controles propios, sin barra blanca de Windows.
 
-El [instalador de Windows x64](https://github.com/Cde571/Nosotros/releases/latest/download/Nosotros-Setup.exe) incluye la conexión a Supabase. Al abrir la app, crea el espacio desde **Ajustes** y comparte el código para que tu pareja se vincule.
+La [descarga de Nosotros para Windows x64](https://github.com/Cde571/Nosotros/releases/latest/download/Nosotros-Windows-x64.zip) incluye la conexión a Supabase. Extrae el ZIP completo y abre `Nosotros.exe`. Desde **Ajustes**, crea un espacio y comparte el código para que tu pareja se vincule. Si ya usabas Nosotros, cierra la copia anterior desde la bandeja del sistema y abre la nueva con la misma cuenta de Windows para conservar tu perfil.
 
 ## Ver el diseño en local
 
